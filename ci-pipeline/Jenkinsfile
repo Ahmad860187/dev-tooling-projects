@@ -1,0 +1,60 @@
+pipeline {
+    agent any
+    environment {
+        VIRTUAL_ENV = 'venv'
+    }
+    stages {
+        stage('Setup') {
+            steps {
+                script {
+                    if (!fileExists("${env.WORKSPACE}/${VIRTUAL_ENV}")) {
+                        bat "python -m venv ${VIRTUAL_ENV}"
+                    }
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate.bat && pip install -r requirements.txt"
+                }
+            }
+        }
+        stage('Lint') {
+            steps {
+                script {
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate.bat && flake8 app.py"
+                }
+            }
+        }
+        stage('Test') {
+            steps {
+                script {
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate.bat && pytest"
+                }
+            }
+        }
+        stage('Coverage') {
+            steps {
+                script {
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate.bat && coverage run -m pytest && coverage report -m && coverage html"
+                    archiveArtifacts artifacts: 'htmlcov/**'
+                }
+            }
+        }
+        stage('Security Scan') {
+            steps {
+                script {
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate.bat && bandit -r . -x ./venv"
+                }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                script {
+                    echo "Deploying application..."
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate.bat && python deploy.py"
+                }
+            }
+        }
+    }
+    post {
+        always {
+            cleanWs()
+        }
+    }
+}

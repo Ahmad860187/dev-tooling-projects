@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+
+  <Product Id="*"
+           Name="Hello World"
+           Language="1033"
+           Version="1.0.0"
+           Manufacturer="Ahmad Karnib"
+           UpgradeCode="6D7AF8A9-F44B-4FA3-B0C1-523AC9727A7D">
+
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perUser"
+             InstallPrivileges="limited"
+             Description="Hello World installer" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- features -->
+    <Feature Id="MainApplication" Title="Hello World" Level="1">
+      <ComponentRef Id="HelloWorldExe" />
+    </Feature>
+
+    <Feature Id="Documentation" Title="Documentation" Level="1">
+      <ComponentRef Id="ReadmeDoc" />
+      <ComponentRef Id="HelpDoc" />
+    </Feature>
+  </Product>
+
+  <!-- directories: %LOCALAPPDATA%\Programs\HelloWorld and ...\HelloWorld\docs -->
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsFolder" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="HelloWorld">
+            <Directory Id="DOCSFOLDER" Name="docs" />
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+  </Fragment>
+
+  <!-- components -->
+  <Fragment>
+    <Component Id="HelloWorldExe" Directory="INSTALLFOLDER" Guid="B9A71541-5C21-419E-BA47-4BE8B76B9280">
+      <File Id="HelloWorldExeFile" Source="helloworld.exe" />
+      <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+      <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\AhmadKarnib\HelloWorld" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="ReadmeDoc" Directory="DOCSFOLDER" Guid="9D16A8C9-C966-46CB-BEE2-E36684EF497F">
+      <File Id="ReadmeFile" Source="..\README.md" />
+      <RemoveFolder Id="RemoveDocsFolder" Directory="DOCSFOLDER" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\AhmadKarnib\HelloWorld" Name="Readme" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="HelpDoc" Directory="DOCSFOLDER" Guid="7F302E4D-D0A9-43E1-8EA3-95E208AE6EE5">
+      <File Id="HelpFile" Source="help.txt" />
+      <RegistryValue Root="HKCU" Key="Software\AhmadKarnib\HelloWorld" Name="Help" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+
+</Wix>

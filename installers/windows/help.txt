@@ -1,0 +1,15 @@
+Hello World - Help
+==================
+
+What it does
+  Prints "Hello, World!" to the console and exits.
+
+How to run
+  It is a console program, so run it from Command Prompt or PowerShell:
+    "%LOCALAPPDATA%\Programs\HelloWorld\helloworld.exe"
+
+  Double clicking it also works but the window closes right away.
+
+Uninstall
+  Settings > Apps > Installed apps (or Control Panel > Programs and Features),
+  select "Hello World" and click Uninstall.

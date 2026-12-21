@@ -1,0 +1,21 @@
+Hello World - User Guide
+========================
+
+Installation
+  sudo dpkg -i helloworld.deb
+
+Usage
+  The binary is installed in /usr/local/bin, which is already in the PATH,
+  so just type:
+    helloworld
+
+  Output:
+    Hello, World!
+
+Files installed
+  /usr/local/bin/helloworld
+  /usr/share/doc/myapp/README.md
+  /usr/share/doc/myapp/user_guide.txt
+
+Removal
+  sudo dpkg -r helloworld
